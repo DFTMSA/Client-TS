@@ -1,3 +1,4 @@
+import { Client } from '#/client/Client.js';
 import InputTracking from '#/client/InputTracking.js';
 import { CanvasEnabledKeys, KeyCodes } from '#/client/KeyCodes.js';
 
@@ -83,7 +84,8 @@ export default abstract class GameShell {
 
         canvas.onkeydown = this.onkeydown.bind(this);
         canvas.onkeyup = this.onkeyup.bind(this);
-
+	canvas.onwheel = this.onwheel.bind(this);
+	
         canvas.onmousedown = this.onmousedown.bind(this);
         canvas.onpointerdown = this.onpointerdown.bind(this);
         canvas.onmouseup = this.onmouseup.bind(this);
@@ -334,6 +336,21 @@ export default abstract class GameShell {
     }
 
     protected pointerUp(_x: number, _y: number, _e: PointerEvent) {
+    }
+
+    private onwheel(e: WheelEvent) {
+        if (e.deltaY > 0) {
+	    //zoom in, (scroll down)
+	    if (Client.cameraZoom < 2.8) {
+	        //Max zoom out limit without rendering issues.
+	        Client.cameraZoom += 0.2;
+	    }
+        } else {
+	    //zoom out, (scroll up)
+	    if (Client.cameraZoom > -4) {
+	        Client.cameraZoom -= 0.2;
+	    }
+	}
     }
 
     private onpointerenter(e: PointerEvent) {
