@@ -73,6 +73,7 @@ export const enum ClientProt {
     CLOSE_MODAL = 231, // index: 202 - NXT naming
     RESUME_P_COUNTDIALOG = 237, // index: 203 - NXT naming
     TUT_CLICKSIDE = 175, // index: 204
+    OPEN_GRIDMASTER = 254,
 
     MOVE_OPCLICK = 93, // index: 242 - comes with OP packets, name based on other MOVE packets
     SEND_SNAPSHOT = 190, // index: 243

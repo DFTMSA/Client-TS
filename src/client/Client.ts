@@ -298,7 +298,7 @@ export class Client extends GameShell {
     private backbase1: Pix8 | null = null;
     private backbase2: Pix8 | null = null;
     private backhmid1: Pix8 | null = null;
-    private sideicons: (Pix8 | null)[] = new TypedArray1d(13, null);
+    private sideicons: (Pix8 | null)[] = new TypedArray1d(14, null);
     private redstone1: Pix8 | null = null;
     private redstone2: Pix8 | null = null;
     private redstone3: Pix8 | null = null;
@@ -483,6 +483,8 @@ export class Client extends GameShell {
     private reportAbuseInput: string = '';
     private reportAbuseMuteOption: boolean = false;
     private reportAbuseComId: number = -1;
+
+    private gridmasterComId: number = -1
 
     private minimapLevel: number = -1;
     private activeMapFunctionCount: number = 0;
@@ -798,7 +800,7 @@ export class Client extends GameShell {
             this.backbase2 = Pix8.depack(media, 'backbase2', 0);
             this.backhmid1 = Pix8.depack(media, 'backhmid1', 0);
 
-            for (let i: number = 0; i < 13; i++) {
+            for (let i: number = 0; i < 14; i++) {
                 this.sideicons[i] = Pix8.depack(media, 'sideicons', i);
             }
 
@@ -2626,9 +2628,20 @@ export class Client extends GameShell {
             this.sideTab = 6;
             this.redrawSideicons = true;
         } else if (this.mouseClickX >= 550 && this.mouseClickX <= 584 && this.mouseClickY >= 492 && this.mouseClickY < 528 && this.sideOverlayId[7] !== -1) {
-            this.redrawSidebar = true;
-            this.sideTab = 7;
-            this.redrawSideicons = true;
+            // this.redrawSidebar = true;
+            // this.sideTab = 7;
+            // this.redrawSideicons = true;
+
+            // this.closeModal();
+            // for (let i: number = 0; i < IfType.list.length; i++) {
+            //     if (IfType.list[i] && IfType.list[i].clientCode === 700) {
+            //         this.mainModalId = IfType.list[i].layerId;
+            //         break;
+            //     }
+            // }
+
+            this.out.p1Enc(ClientProt.OPEN_GRIDMASTER);
+
         } else if (this.mouseClickX >= 582 && this.mouseClickX <= 612 && this.mouseClickY >= 492 && this.mouseClickY < 529 && this.sideOverlayId[8] !== -1) {
             this.redrawSidebar = true;
             this.sideTab = 8;
@@ -3773,6 +3786,7 @@ export class Client extends GameShell {
             this.redrawSideicons = true;
         }
 
+
         if (this.redrawSideicons) {
             if (this.tutFlashingTab !== -1 && this.tutFlashingTab === this.sideTab) {
                 this.tutFlashingTab = -1;
@@ -3856,6 +3870,10 @@ export class Client extends GameShell {
                     }
                 }
 
+                if (this.sideOverlayId[7] !== -1 && (this.tutFlashingTab !== 7 || this.loopCycle % 20 < 10)) {
+                    this.sideicons[13]?.plotSprite(54, 2);
+                }
+
                 if (this.sideOverlayId[8] !== -1 && (this.tutFlashingTab !== 8 || this.loopCycle % 20 < 10)) {
                     this.sideicons[7]?.plotSprite(80, 2);
                 }
@@ -3879,6 +3897,7 @@ export class Client extends GameShell {
                 if (this.sideOverlayId[13] !== -1 && (this.tutFlashingTab !== 13 || this.loopCycle % 20 < 10)) {
                     this.sideicons[12]?.plotSprite(230, 2);
                 }
+
             }
 
             this.areaBackbase2?.draw(501, 492);
@@ -10629,6 +10648,8 @@ export class Client extends GameShell {
                 this.out.p1(clientCode - 601);
                 this.out.p1(this.reportAbuseMuteOption ? 1 : 0);
             }
+        } else if (clientCode >= ClientCode.CC_GRIDMASTER_TILE_0 && clientCode <= ClientCode.CC_GRIDMASTER_TILE_48) {
+            return true;
         }
 
         return false;
