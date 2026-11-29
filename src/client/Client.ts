@@ -997,16 +997,30 @@ export class Client extends GameShell {
                 let left: number = 999;
                 let right: number = 0;
 
-                for (let x: number = 10; x < 168; x++) {
-                    if (this.mapback.data[x + y * this.mapback.wi] === 0 && (x > 34 || y > 34)) {
-                        if (left === 999) {
-                            left = x;
+                if (y < 134) {
+                    for (let x: number = 10; x < 168; x++) {
+                        if (this.mapback.data[x + y * this.mapback.wi] === 0 && (x > 34 || y > 34)) {
+                            if (left === 999) {
+                                left = x;
+                            }
+                        } else if (left !== 999) {
+                            right = x;
+                            break;
                         }
-                    } else if (left !== 999) {
-                        right = x;
-                        break;
+                    }
+                } else {
+                    for (let x: number = 34; x < 168; x++) {
+                        if (this.mapback.data[x + y * this.mapback.wi] === 0) {
+                            if (left === 999) {
+                                left = x;
+                            }
+                        } else if (left !== 999) {
+                            right = x;
+                            break;
+                        }
                     }
                 }
+
 
                 this.minimapMaskLineOffsets[y - 9] = left - 21;
                 this.minimapMaskLineLengths[y - 9] = right - left;
