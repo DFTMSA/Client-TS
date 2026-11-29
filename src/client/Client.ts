@@ -2557,6 +2557,12 @@ export class Client extends GameShell {
         let x: number = this.mouseClickX - 21 - 561;
         let y: number = this.mouseClickY - 9 - 5;
 
+        // Gridmaster icon
+        if (x > -18 & x < 1 & y > 130 & y < 150) {
+            this.out.p1Enc(ClientProt.OPEN_GRIDMASTER);
+            return;
+        }
+
         if (x < 0 || y < 0 || x >= 146 || y >= 151) {
             return;
         }
@@ -2628,19 +2634,9 @@ export class Client extends GameShell {
             this.sideTab = 6;
             this.redrawSideicons = true;
         } else if (this.mouseClickX >= 550 && this.mouseClickX <= 584 && this.mouseClickY >= 492 && this.mouseClickY < 528 && this.sideOverlayId[7] !== -1) {
-            // this.redrawSidebar = true;
-            // this.sideTab = 7;
-            // this.redrawSideicons = true;
-
-            // this.closeModal();
-            // for (let i: number = 0; i < IfType.list.length; i++) {
-            //     if (IfType.list[i] && IfType.list[i].clientCode === 700) {
-            //         this.mainModalId = IfType.list[i].layerId;
-            //         break;
-            //     }
-            // }
-
-            this.out.p1Enc(ClientProt.OPEN_GRIDMASTER);
+            this.redrawSidebar = true;
+            this.sideTab = 7;
+            this.redrawSideicons = true;
 
         } else if (this.mouseClickX >= 582 && this.mouseClickX <= 612 && this.mouseClickY >= 492 && this.mouseClickY < 529 && this.sideOverlayId[8] !== -1) {
             this.redrawSidebar = true;
@@ -3868,10 +3864,6 @@ export class Client extends GameShell {
                     } else if (this.sideTab === 13) {
                         this.redstone1hv?.plotSprite(233, 0);
                     }
-                }
-
-                if (this.sideOverlayId[7] !== -1 && (this.tutFlashingTab !== 7 || this.loopCycle % 20 < 10)) {
-                    this.sideicons[13]?.plotSprite(54, 2);
                 }
 
                 if (this.sideOverlayId[8] !== -1 && (this.tutFlashingTab !== 8 || this.loopCycle % 20 < 10)) {
@@ -10648,8 +10640,6 @@ export class Client extends GameShell {
                 this.out.p1(clientCode - 601);
                 this.out.p1(this.reportAbuseMuteOption ? 1 : 0);
             }
-        } else if (clientCode >= ClientCode.CC_GRIDMASTER_TILE_0 && clientCode <= ClientCode.CC_GRIDMASTER_TILE_48) {
-            return true;
         }
 
         return false;
@@ -10827,6 +10817,8 @@ export class Client extends GameShell {
 
         this.minimap?.scanlineRotatePlotSprite(21, 9, 146, 151, this.minimapMaskLineOffsets, this.minimapMaskLineLengths, anchorX, anchorY, angle, this.macroMinimapZoom + 256);
         this.compass?.scanlineRotatePlotSprite(0, 0, 33, 33, this.compassMaskLineOffsets, this.compassMaskLineLengths, 25, 25, this.orbitCameraYaw, 256);
+
+        this.sideicons[13]?.plotSprite(-4, 134);
 
         for (let i: number = 0; i < this.activeMapFunctionCount; i++) {
             anchorX = this.activeMapFunctionX[i] * 4 + 2 - ((this.localPlayer.x / 32) | 0);
