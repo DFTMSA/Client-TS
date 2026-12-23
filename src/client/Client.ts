@@ -4522,12 +4522,18 @@ export class Client extends GameShell {
                 this.getOverlayPosEntity(entity, entity.height + 15);
 
                 if (this.projectX > -1) {
-                    let w: number = ((entity.health * 30) / entity.totalHealth) | 0;
-                    if (w > 30) {
-                        w = 30;
+                    let maxWidth: number = 30;
+
+                    if (entity.totalHealth > 255) {
+                        maxWidth = 60;
                     }
-                    Pix2D.fillRect(this.projectX - 15, this.projectY - 3, w, 5, Colour.GREEN);
-                    Pix2D.fillRect(this.projectX - 15 + w, this.projectY - 3, 30 - w, 5, Colour.RED);
+
+                    let w: number = ((entity.health * maxWidth) / entity.totalHealth) | 0;
+                    if (w > maxWidth) {
+                        w = maxWidth;
+                    }
+                    Pix2D.fillRect(this.projectX - maxWidth / 2, this.projectY - 3, w, 5, Colour.GREEN);
+                    Pix2D.fillRect(this.projectX - maxWidth / 2 + w, this.projectY - 3, maxWidth - w, 5, Colour.RED);
                 }
             }
 
@@ -7997,8 +8003,8 @@ export class Client extends GameShell {
                 npc.damageValue = buf.g1();
                 npc.damageType = buf.g1();
                 npc.combatCycle = this.loopCycle + 400;
-                npc.health = buf.g1();
-                npc.totalHealth = buf.g1();
+                npc.health = buf.g2();
+                npc.totalHealth = buf.g2();
             }
             if ((mask & NpcUpdate.CHANGETYPE) !== 0) {
                 npc.type = NpcType.list(buf.g2());
