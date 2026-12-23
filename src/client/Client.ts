@@ -5959,6 +5959,27 @@ export class Client extends GameShell {
                 return true;
             }
 
+            if (this.ptype === ServerProt.IF_SETSCROLLPOS) {
+                const comId: number = this.in.g2();
+                let pos: number = this.in.g2();
+
+                const com = IfType.list[comId];
+                if (typeof com !== 'undefined' && com.type === ComponentType.TYPE_LAYER) {
+                    if (pos < 0) {
+                        pos = 0;
+                    }
+
+                    if (pos > com.scrollHeight - com.height) {
+                        pos = com.scrollHeight - com.height;
+                    }
+
+                    com.scrollPos = pos;
+                }
+
+                this.ptype = -1;
+                return true;
+            }
+
             if (this.ptype === ServerProt.TUT_FLASH) {
                 this.tutFlashingTab = this.in.g1();
 

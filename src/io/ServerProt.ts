@@ -19,6 +19,7 @@ export const enum ServerProt {
     IF_SETTEXT = 201,
     IF_SETNPCHEAD = 204,
     IF_SETPOSITION = 209,
+    IF_SETSCROLLPOS = 34,
 
     // tutorial area
     TUT_FLASH = 126,
@@ -104,7 +105,7 @@ export const ServerProtSizes = [
     0, -2, 4, 6, -1, 0, 0, 2, 0, 0,
     0, 0, 5, 4, 2, 2, 0, 0, 0, 0, 2,
     -2, 2, 14, 0, 6, 3, 0, 4, 0, 0,
-    0, 3, 0, 0, 0, 0, 0, 0, 0, 0, -1,
+    0, 3, 0, 4, 0, 0, 0, 0, 0, 0, -1,
     4, 2, 6, 0, 6, 0, 0, 3, 7, 0, 0,
     0, -1, 0, 0, 0, 0, 4, 0, 0, 0, 0,
     0, 0, 0, 0, 1, 15, 0, 0, 0, 0, 6,
